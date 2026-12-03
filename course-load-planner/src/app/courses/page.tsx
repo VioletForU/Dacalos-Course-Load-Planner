@@ -1,4 +1,5 @@
 import CourseCard from "@/components/CourseCard";
+import { body, display } from "@/lib/fonts";
 
 // NOTE: This is a Server Component (no "use client" here).
 interface Course {
@@ -17,18 +18,23 @@ const courses: Course[] = [
 
 export default function CoursesPage() {
   return (
-    <main className="min-h-screen bg-[#A9E0F1] px-4 py-8 text-[#204654] sm:px-6 lg:px-8">
-      <div className="mx-auto w-full max-w-5xl">
-        <header className="mb-6">
-          <h1 className="text-2xl font-bold text-[#204654] sm:text-3xl">
+    <main
+      className={`${display.variable} ${body.variable} min-h-screen bg-[#A9E0F1] font-[family-name:var(--font-body)] text-[#204654]`}
+    >
+      <header className="border-b-8 border-[#CAFFA6] bg-[#204654] px-4 py-10 text-[#F7F9E1] sm:px-6 sm:py-14 lg:px-8">
+        <div className="mx-auto w-full max-w-5xl">
+          <h1 className="font-[family-name:var(--font-display)] text-4xl leading-tight sm:text-6xl">
             Course Load Planner
           </h1>
-          <p className="mt-1 text-sm text-[#204654] sm:text-base">
-            CIT-U CPE courses: enroll, rate the workload, and jot a quick note.
+          <p className="mt-3 max-w-xl text-base text-[#A9E0F1] sm:text-lg">
+            Choose the courses you will take this term, then rate how heavy each
+            one feels.
           </p>
-        </header>
+        </div>
+      </header>
 
-        <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <section className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {courses.map((course) => (
             <CourseCard
               key={course.id}
@@ -37,8 +43,8 @@ export default function CoursesPage() {
               units={course.units}
             />
           ))}
-        </section>
-      </div>
+        </div>
+      </section>
     </main>
   );
 }
